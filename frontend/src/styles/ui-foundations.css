@@ -1,0 +1,118 @@
+/* Local application of Astryx's consistent theme/convention principles.
+   These rules style existing markup; component behavior stays in Ant Design. */
+.workspace-page {
+  min-width: 0;
+  text-align: left;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.workspace-heading h3.ant-typography {
+  margin: 0 0 var(--space-2);
+}
+
+.workspace-heading > .ant-btn {
+  flex-shrink: 0;
+}
+
+.admin-main .ant-card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Keep custom dashboard cards from altering the layout of Ant Design cards. */
+.admin-main .ant-card.stat-card {
+  display: block;
+  padding: 0;
+  height: 100%;
+  min-height: 112px;
+}
+
+.admin-main .ant-card.stat-card:hover {
+  transform: none;
+}
+
+.admin-main .ant-table-content {
+  overflow-x: auto;
+}
+
+.admin-main .ant-statistic-content,
+.stat-value,
+.price-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-header .header-left,
+.app-header .brand-name {
+  min-width: 0;
+}
+
+.app-header .brand-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.app-sidebar :where(button, a, [tabindex]):focus-visible,
+.app-header :where(button, a, [tabindex]):focus-visible {
+  outline-color: #93c5fd;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared page hierarchy; existing business components remain in place. */
+.workspace-heading > div { min-width: 0; }
+.workspace-heading h3.ant-typography,
+.admin-main .page-intro__title { font-size: var(--font-page-title); font-weight: 600; line-height: 1.35; margin: 0 0 var(--space-2); color: var(--text-h); }
+.admin-main .page-intro { margin: 0 0 var(--space-6); }
+.admin-main .page-intro__description { color: var(--muted); font-size: 14px; }
+.admin-main .ant-card-head-title { white-space: normal; overflow-wrap: anywhere; }
+.admin-main .ant-table-wrapper { min-width: 0; max-width: 100%; }
+.admin-main .ant-pagination { flex-wrap: wrap; gap: var(--space-2); }
+.app-header .icon-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.app-header .brand-logo { flex-shrink: 0; }
+.app-header .header-right { flex-shrink: 0; margin-left: 0; gap: var(--space-1); }
+
+@media (max-width: 767px) {
+  :root { --font-page-title: 22px; }
+  .workspace-heading > .ant-space { flex-wrap: wrap; }
+  .app-header { padding-inline: var(--space-3); gap: var(--space-2); }
+  .app-header .brand-name { font-size: 14px; }
+  .app-header .header-left { gap: var(--space-2); }
+  .header-notifications-popover { width: min(340px, calc(100vw - 48px)); }
+}
+
+.apartment-management-page > .ant-card .ant-space-item { min-width: 0; max-width: 100%; }
+.apartment-management-page > .ant-card .ant-space { max-width: 100%; }
+.payment-admin-page .page-header,
+.payment-admin-page .header-actions { flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 767px) {
+  .admin-main .ant-card > .ant-card-body { padding: var(--space-4); }
+}
+
+.workspace-shortcuts { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.workspace-shortcuts > *, .workspace-shortcuts .ant-space-item { min-width: 0; max-width: 100%; }
+.workspace-shortcuts .ant-btn { white-space: normal; height: auto !important; min-height: var(--control-height); padding-block: var(--space-2); }
+
+.apartment-detail-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-3); text-align: left; }
+.apartment-detail-summary > * { min-width: 0; overflow-wrap: anywhere; }

@@ -56,6 +56,8 @@ export type UserAggregatedBill = {
 };
 
 export type UserBillDetailInfo = {
+  feeCode?: string;
+  dueDate?: string | null;
   id: number;
   feeName: string;
   amount: number;
@@ -67,6 +69,14 @@ export type UserBillDetailInfo = {
 };
 
 export type UserBillFull = {
+  issuedAt?: string | null;
+  paidAmount?: number;
+  outstanding?: number;
+  meterReadings?: {
+    readingId: number; detailId?: number; feeCode: string; tariffSnapshot: string;
+    oldReading?: number | null; newReading?: number | null; usageAmount?: number | null;
+    amount?: number | null;
+  }[];
   id: number;
   apartmentCode: string;
   ownerName: string;

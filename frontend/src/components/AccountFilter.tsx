@@ -35,7 +35,7 @@ const AccountFilter: React.FC<AccountFilterProps> = ({ onFilter, onClear, loadin
         initialValues={{ search: '', role: 'ALL', status: 'ALL' }}
         className="account-filter-form"
       >
-        <Form.Item name="search" className="account-search-item" style={{ flex: 1, minWidth: 250, marginBottom: 0 }}>
+        <Form.Item name="search" className="account-search-item" style={{ flex: '1 1 250px', minWidth: 0, marginBottom: 0 }}>
           <Input
             className="account-control"
             placeholder="Tìm theo tên, email, sđt..."
@@ -51,6 +51,7 @@ const AccountFilter: React.FC<AccountFilterProps> = ({ onFilter, onClear, loadin
             options={[
               { value: 'ALL', label: 'Tất cả vai trò' },
               { value: 'ADMIN', label: 'Admin' },
+              { value: 'STAFF', label: 'Nhân viên' },
               { value: 'RESIDENT', label: 'Cư dân' },
             ]}
           />

@@ -1,0 +1,6 @@
+.electricity-management { min-width: 0; text-align: left; }
+.electricity-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.electricity-heading h3 { margin: 0 0 6px; }
+.electricity-filters { margin-bottom: 20px; }
+.electricity-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+@media (max-width: 640px) { .electricity-heading { flex-direction: column; } .electricity-actions > .ant-space { flex-wrap: wrap; } }

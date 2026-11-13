@@ -1,5 +1,7 @@
 package com.dancu.qlydancu.controller;
 
+import com.dancu.qlydancu.service.RequestNotificationContent;
+
 import com.dancu.qlydancu.model.Household;
 import com.dancu.qlydancu.model.MaintenanceRequest;
 import com.dancu.qlydancu.model.Notification;
@@ -184,7 +186,9 @@ public class HouseholdController {
             return ResponseEntity.notFound().build();
         }
 
-        List<NotificationReceiver> receivers = notificationReceiverRepository.findByHousehold_Id(household.getId());
+        User currentUser = userRepository.findByEmail(authentication.getName()).orElse(null);
+        if (currentUser == null) return ResponseEntity.status(401).build();
+        List<NotificationReceiver> receivers = notificationReceiverRepository.findByUserOrHousehold(currentUser.getId(), household.getId());
         List<Map<String, Object>> response = new ArrayList<>();
         for (NotificationReceiver receiver : receivers) {
             response.add(toNotificationResponse(receiver));
@@ -296,9 +300,11 @@ public class HouseholdController {
         response.put("id", receiver.getId());
         response.put("isRead", receiver.getIsRead());
         if (notification != null) {
-            response.put("title", notification.getTitle());
-            response.put("content", notification.getContent());
+            RequestNotificationContent wording = RequestNotificationContent.forDisplay(notification);
+            response.put("title", wording.title());
+            response.put("content", wording.content());
             response.put("createdAt", notification.getCreatedAt());
+            response.put("actionUrl", notification.getActionUrl());
             response.put("type", notification.getType() != null ? notification.getType().name() : null);
         }
         return response;

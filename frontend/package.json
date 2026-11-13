@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --test ../tests/frontend/electricity-workflow.test.cjs ../tests/frontend/meter-api.test.cjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
@@ -11,6 +12,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.1.1",
+    "@stomp/stompjs": "^7.5.0",
     "antd": "^6.3.5",
     "axios": "^1.14.0",
     "jspdf": "^4.2.1",
