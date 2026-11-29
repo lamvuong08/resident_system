@@ -79,6 +79,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/payments/sepay/webhook").permitAll()
                         .requestMatchers("/api/payments/sepay/bills/*/qr").hasRole("USER")
                         .requestMatchers("/api/payments/submit").hasRole("USER")
+                        .requestMatchers("/api/user/chat", "/api/user/chat/**").hasRole("USER")
                         .requestMatchers(HttpMethod.GET, "/api/apartments/**", "/api/dashboard/buildings/**").hasAnyRole("ADMIN", "STAFF")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/bills/admin/**", "/api/payments/pending", "/api/payments/*/approve", "/api/payments/*/reject").hasRole("ADMIN")
