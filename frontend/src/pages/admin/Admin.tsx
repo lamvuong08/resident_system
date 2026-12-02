@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import Sidebar from '../../components/Sidebar'
+import AdminChatWidget from '../../components/chat/AdminChatWidget'
 import '../../styles/sidebar.css'
 
 const AdminPage = () => {
@@ -9,6 +10,7 @@ const AdminPage = () => {
       <main className="admin-main">
         <Outlet />
       </main>
+      <AdminChatWidget />
     </div>
   )
 }

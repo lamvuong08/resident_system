@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
-/** Mỗi tài khoản (= một căn hộ) có đúng một cuộc hội thoại với trợ lý. */
+/** Mỗi tài khoản có đúng một cuộc hội thoại với trợ lý (cư dân: gắn hộ; admin: household_id NULL). */
 @Entity
 @Table(name = "chat_conversations",
         uniqueConstraints = @UniqueConstraint(name = "uk_chat_conv_user", columnNames = "user_id"))
@@ -17,7 +17,8 @@ public class ChatConversation {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(name = "household_id", nullable = false)
+    /** NULL với hội thoại của admin (không gắn với căn hộ nào). */
+    @Column(name = "household_id")
     private Long householdId;
 
     @Column(name = "created_at", nullable = false)

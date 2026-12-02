@@ -39,7 +39,33 @@ public class GeminiClient {
         this.props = props;
     }
 
+    /** Kết quả khi có khai báo hàm: hoặc là văn bản, hoặc là một lời gọi hàm (functionName != null). */
+    public record ToolResult(String text, String functionName, JsonNode functionArgs) {
+    }
+
     public String generate(String systemPrompt, List<Turn> turns) {
+        return extractText(call(buildBody(systemPrompt, turns, null)));
+    }
+
+    /**
+     * Gọi Gemini kèm khai báo hàm. Mô hình chỉ được dùng để HIỂU yêu cầu và điền tham số;
+     * backend kiểm tra tham số rồi tự truy vấn, kết quả không quay lại mô hình.
+     */
+    public ToolResult generateWithTools(String systemPrompt, List<Turn> turns, List<Map<String, Object>> functionDeclarations) {
+        JsonNode response = call(buildBody(systemPrompt, turns, functionDeclarations));
+        JsonNode parts = response == null ? null : response.path("candidates").path(0).path("content").path("parts");
+        if (parts != null && parts.isArray()) {
+            for (JsonNode part : parts) {
+                JsonNode fc = part.path("functionCall");
+                if (fc.isObject() && fc.hasNonNull("name")) {
+                    return new ToolResult("", fc.get("name").asText(), fc.path("args"));
+                }
+            }
+        }
+        return new ToolResult(extractText(response), null, null);
+    }
+
+    private Map<String, Object> buildBody(String systemPrompt, List<Turn> turns, List<Map<String, Object>> functions) {
         Map<String, Object> body = new LinkedHashMap<>();
         if (systemPrompt != null && !systemPrompt.isBlank()) {
             body.put("systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))));
@@ -50,7 +76,13 @@ public class GeminiClient {
         body.put("generationConfig", Map.of(
                 "maxOutputTokens", props.maxOutputTokens(),
                 "temperature", props.temperature()));
+        if (functions != null && !functions.isEmpty()) {
+            body.put("tools", List.of(Map.of("functionDeclarations", functions)));
+        }
+        return body;
+    }
 
+    private JsonNode call(Map<String, Object> body) {
         // Đọc phản hồi dạng chuỗi rồi tự parse JSON: không phụ thuộc vào header Content-Type
         // (có môi trường/proxy trả application/octet-stream làm Spring không chọn được bộ đọc JSON).
         String raw;
@@ -83,7 +115,7 @@ public class GeminiClient {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
                     "Trợ lý đang gặp sự cố. Vui lòng thử lại sau.");
         }
-        return extractText(response);
+        return response;
     }
 
     private String normalizedModel() {

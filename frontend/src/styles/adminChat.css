@@ -1,0 +1,32 @@
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chat-action-btn {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chat-action-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.chat-action-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.chat-action-note {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
